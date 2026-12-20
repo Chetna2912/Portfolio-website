@@ -1,8 +1,123 @@
+import { useEffect, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import { profile } from "../data";
 import { GithubIcon, LinkedinIcon, LeetcodeIcon } from "./BrandIcons";
 
+const terminalScript = [
+  { type: "cmd", text: "whoami", pauseAfter: 320 },
+  { type: "out", text: "chetna_nagar — B.S. Data Science, IIT Madras", pauseAfter: 280 },
+  { type: "cmd", text: "cat status.txt", pauseAfter: 320 },
+  { type: "out", text: "Open to internship opportunities", pauseAfter: 280 },
+  { type: "cmd", text: "./run_portfolio.sh", pauseAfter: 260 },
+  { type: "pair", label: "education", value: "IIT Madras — Data Science", pauseAfter: 120 },
+  { type: "pair", label: "stack", value: "Python · FastAPI · React · PostgreSQL", pauseAfter: 120 },
+  { type: "pair", label: "focus", value: "Agentic AI · MCP · Full-Stack · ML", pauseAfter: 120 },
+  { type: "pair", label: "tools", value: "Docker · LangGraph · Celery · Redis", pauseAfter: 120 },
+  { type: "pair", label: "experience", value: "Full-Stack Development Intern", pauseAfter: 120 },
+  { type: "pair", label: "leetcode", value: "350+ Problems Solved", pauseAfter: 180 },
+  { type: "prompt", text: "", pauseAfter: 0 },
+];
+
+function getLineLength(line) {
+  return line.type === "pair" ? line.label.length + 1 + line.value.length : line.text.length;
+}
+
+function TerminalLine({ line, isCurrent }) {
+  if (line.type === "pair") {
+    const labelLength = line.label.length;
+    const labelProgress = Math.min(line.progress, labelLength);
+    const showColon = line.progress > labelLength;
+    const valueProgress = Math.max(0, line.progress - labelLength - 1);
+    const cursorOnLabel = line.progress <= labelLength + 1;
+
+    return (
+      <div className="terminal__row">
+        <span className="terminal__key">
+          {line.label.slice(0, labelProgress)}
+          {showColon && ":"}
+          {isCurrent && cursorOnLabel && <span className="terminal__cursor" aria-hidden="true" />}
+        </span>
+        <span className="terminal__val">
+          {line.value.slice(0, valueProgress)}
+          {isCurrent && !cursorOnLabel && <span className="terminal__cursor" aria-hidden="true" />}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`terminal__line terminal__line--${line.type}`}>
+      {line.type !== "out" && <span className="terminal__prompt">➜ ~ </span>}
+      {line.text.slice(0, line.progress)}
+      {isCurrent && <span className="terminal__cursor" aria-hidden="true" />}
+    </div>
+  );
+}
+
 export default function Hero() {
+  const [visibleLines, setVisibleLines] = useState([]);
+  const [typingComplete, setTypingComplete] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    let timeoutId;
+    let lineIndex = 0;
+    let characterIndex = 0;
+    setVisibleLines([]);
+    setTypingComplete(false);
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVisibleLines(terminalScript.map((line) => ({ ...line, progress: getLineLength(line) })));
+      setTypingComplete(true);
+      return undefined;
+    }
+
+    const typeNextLine = () => {
+      if (!active) return;
+      if (lineIndex >= terminalScript.length) {
+        setTypingComplete(true);
+        return;
+      }
+
+      const line = terminalScript[lineIndex];
+      setVisibleLines((current) => [...current, { ...line, progress: 0 }]);
+      characterIndex = 0;
+
+      if (line.type === "prompt" || getLineLength(line) === 0) {
+        lineIndex += 1;
+        timeoutId = window.setTimeout(typeNextLine, line.pauseAfter ?? 120);
+        return;
+      }
+
+      typeNextCharacter();
+    };
+
+    const typeNextCharacter = () => {
+      if (!active) return;
+      const line = terminalScript[lineIndex];
+      characterIndex += 1;
+      setVisibleLines((current) =>
+        current.map((visibleLine, index) =>
+          index === current.length - 1 ? { ...visibleLine, progress: characterIndex } : visibleLine,
+        ),
+      );
+
+      if (characterIndex < getLineLength(line)) {
+        timeoutId = window.setTimeout(typeNextCharacter, 25 + Math.floor(Math.random() * 16));
+        return;
+      }
+
+      lineIndex += 1;
+      timeoutId = window.setTimeout(typeNextLine, line.pauseAfter);
+    };
+
+    timeoutId = window.setTimeout(typeNextLine, 350);
+    return () => {
+      active = false;
+      window.clearTimeout(timeoutId);
+    };
+  }, []);
+
   return (
     <section id="top" className="hero">
       <div className="hero__glow" aria-hidden="true" />
@@ -50,51 +165,28 @@ export default function Hero() {
               <span className="terminal__dot terminal__dot--g" />
               <span className="terminal__title mono">chetna@iitm — zsh</span>
             </div>
-            <div className="terminal__body mono">
-              <div className="terminal__line terminal__line--cmd">
-                <span className="terminal__prompt">➜ ~ </span>whoami
-              </div>
-              <div className="terminal__line terminal__line--out">
-                chetna_nagar — B.S. Data Science, IIT Madras
-              </div>
-              <div className="terminal__line terminal__line--cmd">
-                <span className="terminal__prompt">➜ ~ </span>cat status.txt
-              </div>
-              <div className="terminal__line terminal__line--out">
-                Open to internship opportunities
-              </div>
-              <div className="terminal__line terminal__line--cmd">
-                <span className="terminal__prompt">➜ ~ </span>./run_portfolio.sh
-              </div>
-              <div className="terminal__result">
-                <div className="terminal__row">
-                  <span className="terminal__key">education</span>
-                  <span className="terminal__val">IIT Madras — Data Science</span>
-                </div>
-                <div className="terminal__row">
-                  <span className="terminal__key">stack</span>
-                  <span className="terminal__val">Python · FastAPI · React · PostgreSQL</span>
-                </div>
-                <div className="terminal__row">
-                  <span className="terminal__key">focus</span>
-                  <span className="terminal__val">Agentic AI · MCP · Full-Stack · ML</span>
-                </div>
-                <div className="terminal__row">
-                  <span className="terminal__key">tools</span>
-                  <span className="terminal__val">Docker · LangGraph · Celery · Redis</span>
-                </div>
-                <div className="terminal__row">
-                  <span className="terminal__key">experience</span>
-                  <span className="terminal__val">Full-Stack Development Intern</span>
-                </div>
-                <div className="terminal__row">
-                  <span className="terminal__key">leetcode</span>
-                  <span className="terminal__val">350+ Problems Solved</span>
-                </div>
-                <div className="terminal__line terminal__line--cmd">
-                  <span className="terminal__prompt">➜ ~ </span>
-                  <span className="terminal__cursor" />
-                </div>
+            <div className="terminal__body mono" aria-live="off">
+              {visibleLines.slice(0, 5).map((line, index) => (
+                <TerminalLine
+                  key={`${line.type}-${index}`}
+                  line={line}
+                  isCurrent={
+                    index === visibleLines.length - 1 && (!typingComplete || line.type === "prompt")
+                  }
+                />
+              ))}
+              <div
+                className={`terminal__result${visibleLines.length <= 5 ? " terminal__result--pending" : ""}`}
+              >
+                {visibleLines.slice(5).map((line, index) => (
+                  <TerminalLine
+                    key={`${line.type}-${index + 5}`}
+                    line={line}
+                    isCurrent={
+                      index + 5 === visibleLines.length - 1 && (!typingComplete || line.type === "prompt")
+                    }
+                  />
+                ))}
               </div>
             </div>
           </div>
@@ -206,8 +298,9 @@ export default function Hero() {
         .terminal__body {
           padding: 22px 20px;
           font-size: 14px;
-          min-height: 0;
+          height: 460px;
           color: var(--text-dim);
+          overflow: hidden;
         }
         .terminal__line { margin-bottom: 10px; white-space: pre-wrap; word-break: break-word; }
         .terminal__line--cmd { color: var(--text); }
@@ -228,16 +321,16 @@ export default function Hero() {
           padding-top: 14px;
           border-top: 1px dashed var(--line);
         }
+        .terminal__result--pending { visibility: hidden; }
         .terminal__row {
           display: flex;
+          align-items: flex-start;
           gap: 10px;
           font-size: 13px;
           margin-bottom: 8px;
-          flex-wrap: wrap;
         }
-        .terminal__key { color: var(--blue); min-width: 82px; }
-        .terminal__key::after { content: ":"; color: var(--text-faint); }
-        .terminal__val { color: var(--text-dim); }
+        .terminal__key { color: var(--blue); flex: 0 0 96px; }
+        .terminal__val { color: var(--text-dim); min-width: 0; flex: 1; overflow-wrap: anywhere; }
 
         .hero__scroll {
           position: absolute;
@@ -272,8 +365,9 @@ export default function Hero() {
           .hero__sub { font-size: 15px; }
           .hero__actions { gap: 8px; margin-bottom: 20px; }
           .btn { padding: 11px 14px; font-size: 12px; }
-          .terminal__body { padding: 16px 14px; font-size: 11px; }
+          .terminal__body { height: 520px; padding: 16px 14px; font-size: 11px; }
           .terminal__row { font-size: 11px; }
+          .terminal__key { flex-basis: 76px; }
         }
       `}</style>
     </section>
