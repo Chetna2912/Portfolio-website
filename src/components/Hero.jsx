@@ -1,87 +1,32 @@
-import { useEffect, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import { profile } from "../data";
 import { GithubIcon, LinkedinIcon, LeetcodeIcon } from "./BrandIcons";
 
-const script = [
-  { type: "cmd", text: "whoami" },
-  { type: "out", text: "chetna_nagar — b.s. data science, iit madras" },
-  { type: "cmd", text: "cat status.txt" },
-  { type: "out", text: "seeking internship · eager to learn & contribute" },
-  { type: "cmd", text: "./run_portfolio.sh" },
-];
-
-function useTypedScript(lines, speed = 28, lineDelay = 380) {
-  const [renderedLines, setRenderedLines] = useState([]);
-  const [done, setDone] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    let lineIndex = 0;
-    let charIndex = 0;
-    let current = [];
-
-    function typeChar() {
-      if (cancelled) return;
-      if (lineIndex >= lines.length) {
-        setDone(true);
-        return;
-      }
-      const line = lines[lineIndex];
-      if (charIndex === 0) {
-        current = [...current, { ...line, text: "" }];
-      }
-      charIndex++;
-      const partial = line.text.slice(0, charIndex);
-      const updated = current.map((l, i) => (i === current.length - 1 ? { ...l, text: partial } : l));
-      current = updated;
-      setRenderedLines([...current]);
-
-      if (charIndex <= line.text.length) {
-        setTimeout(typeChar, line.type === "cmd" ? speed : speed * 0.6);
-      } else {
-        lineIndex++;
-        charIndex = 0;
-        setTimeout(typeChar, lineDelay);
-      }
-    }
-
-    const startTimer = setTimeout(typeChar, 500);
-    return () => {
-      cancelled = true;
-      clearTimeout(startTimer);
-    };
-  }, []);
-
-  return { renderedLines, done };
-}
-
 export default function Hero() {
-  const { renderedLines, done } = useTypedScript(script);
-
   return (
     <section id="top" className="hero">
       <div className="hero__glow" aria-hidden="true" />
       <div className="container hero__grid">
         <div className="hero__copy">
-          <div className="eyebrow">software engineering · data science · AI/ML</div>
+          <div className="eyebrow">Software Engineering · Agentic AI · AI/ML · Data Science</div>
           <h1 className="hero__title">
-            Hi, I'm <span className="hero__name">{profile.name}</span>.
+            Hi, I&apos;m <span className="hero__name">{profile.name}</span>.
             <br />
-            I built <span className="hero__accent hero__accent--teal">software</span> and
+            I build <span className="hero__accent hero__accent--teal">software</span> and
             <br />
             intelligent <span className="hero__accent hero__accent--amber">systems</span>.
           </h1>
           <p className="hero__sub">
-            B.S. Data Science student at <strong>IIT Madras</strong>, with hands-on full-stack development experience and 
-            a growing focus on machine learning, deep learning, and generative AI.
+            B.S. Data Science student at <strong>IIT Madras</strong> with hands-on full-stack development
+            experience. I build intelligent, reliable, and production-oriented applications using Agentic AI,
+            Machine Learning, and modern software engineering technologies.
           </p>
           <div className="hero__actions">
             <a href="#projects" className="btn btn--primary">
-              View projects
+              View Projects
             </a>
-            <a href="#contact" className="btn btn--ghost">
-              Get in touch
+            <a href="#contact" className="btn btn--text">
+              Get in Touch
             </a>
           </div>
           <div className="hero__social">
@@ -97,7 +42,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero__terminal" role="img" aria-label="Terminal animation introducing Chetna Nagar">
+        <div className="hero__terminal" role="region" aria-label="Terminal profile summary">
           <div className="terminal">
             <div className="terminal__bar">
               <span className="terminal__dot terminal__dot--r" />
@@ -106,33 +51,51 @@ export default function Hero() {
               <span className="terminal__title mono">chetna@iitm — zsh</span>
             </div>
             <div className="terminal__body mono">
-              {renderedLines.map((line, i) => (
-                <div key={i} className={`terminal__line terminal__line--${line.type}`}>
-                  {line.type === "cmd" && <span className="terminal__prompt">➜ ~ </span>}
-                  {line.text}
-                  {i === renderedLines.length - 1 && !done && <span className="terminal__cursor" />}
+              <div className="terminal__line terminal__line--cmd">
+                <span className="terminal__prompt">➜ ~ </span>whoami
+              </div>
+              <div className="terminal__line terminal__line--out">
+                chetna_nagar — B.S. Data Science, IIT Madras
+              </div>
+              <div className="terminal__line terminal__line--cmd">
+                <span className="terminal__prompt">➜ ~ </span>cat status.txt
+              </div>
+              <div className="terminal__line terminal__line--out">
+                Open to internship opportunities
+              </div>
+              <div className="terminal__line terminal__line--cmd">
+                <span className="terminal__prompt">➜ ~ </span>./run_portfolio.sh
+              </div>
+              <div className="terminal__result">
+                <div className="terminal__row">
+                  <span className="terminal__key">education</span>
+                  <span className="terminal__val">IIT Madras — Data Science</span>
                 </div>
-              ))}
-              {done && (
-                <div className="terminal__result">
-                  <div className="terminal__row">
-                    <span className="terminal__key">education</span>
-                    <span className="terminal__val">B.S. Data Science, IIT Madras</span>
-                  </div>
-                  <div className="terminal__row">
-                    <span className="terminal__key">stack</span>
-                    <span className="terminal__val">Python · React · Angular · Laravel</span>
-                  </div>
-                  <div className="terminal__row">
-                    <span className="terminal__key">focus</span>
-                    <span className="terminal__val">Full-Stack · Machine Learning · AI</span>
-                  </div>
-                  <div className="terminal__line terminal__line--cmd">
-                    <span className="terminal__prompt">➜ ~ </span>
-                    <span className="terminal__cursor" />
-                  </div>
+                <div className="terminal__row">
+                  <span className="terminal__key">stack</span>
+                  <span className="terminal__val">Python · FastAPI · React · PostgreSQL</span>
                 </div>
-              )}
+                <div className="terminal__row">
+                  <span className="terminal__key">focus</span>
+                  <span className="terminal__val">Agentic AI · MCP · Full-Stack · ML</span>
+                </div>
+                <div className="terminal__row">
+                  <span className="terminal__key">tools</span>
+                  <span className="terminal__val">Docker · LangGraph · Celery · Redis</span>
+                </div>
+                <div className="terminal__row">
+                  <span className="terminal__key">experience</span>
+                  <span className="terminal__val">Full-Stack Development Intern</span>
+                </div>
+                <div className="terminal__row">
+                  <span className="terminal__key">leetcode</span>
+                  <span className="terminal__val">350+ Problems Solved</span>
+                </div>
+                <div className="terminal__line terminal__line--cmd">
+                  <span className="terminal__prompt">➜ ~ </span>
+                  <span className="terminal__cursor" />
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -145,11 +108,10 @@ export default function Hero() {
       <style>{`
         .hero {
           position: relative;
-          min-height: 100vh;
           display: flex;
           align-items: center;
-          padding-top: 100px;
-          padding-bottom: 60px;
+          padding-top: 82px;
+          padding-bottom: 38px;
           overflow: hidden;
         }
         .hero__glow {
@@ -165,35 +127,34 @@ export default function Hero() {
         .hero__grid {
           display: grid;
           grid-template-columns: 1.05fr 0.95fr;
-          gap: 56px;
+          gap: clamp(24px, 4vw, 48px);
           align-items: center;
         }
         .hero__title {
-          font-family: var(--font-display);
           font-size: clamp(34px, 5vw, 56px);
           line-height: 1.12;
           font-weight: 600;
           letter-spacing: -0.02em;
-          margin-bottom: 22px;
+          margin-bottom: 18px;
         }
         .hero__name { color: var(--text); }
         .hero__accent--teal { color: var(--teal); }
         .hero__accent--amber { color: var(--amber); }
         .hero__sub {
           color: var(--text-dim);
-          font-size: 17px;
+          font-size: 16px;
           max-width: 480px;
-          margin-bottom: 34px;
+          margin-bottom: 24px;
         }
         .hero__sub strong { color: var(--text); font-weight: 600; }
         .hero__actions {
           display: flex;
           gap: 14px;
-          margin-bottom: 36px;
+          margin-bottom: 24px;
           flex-wrap: wrap;
         }
         .btn {
-          font-family: var(--font-mono);
+          font-family: var(--font-body);
           font-size: 14px;
           padding: 13px 24px;
           border-radius: 7px;
@@ -212,6 +173,8 @@ export default function Hero() {
           color: var(--text);
         }
         .btn--ghost:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+        .btn--text { color: var(--text-dim); padding-inline: 8px; }
+        .btn--text:hover { color: var(--amber); }
         .hero__social {
           display: flex;
           gap: 18px;
@@ -243,7 +206,7 @@ export default function Hero() {
         .terminal__body {
           padding: 22px 20px;
           font-size: 14px;
-          min-height: 260px;
+          min-height: 0;
           color: var(--text-dim);
         }
         .terminal__line { margin-bottom: 10px; white-space: pre-wrap; word-break: break-word; }
@@ -278,7 +241,7 @@ export default function Hero() {
 
         .hero__scroll {
           position: absolute;
-          bottom: 28px;
+          bottom: 12px;
           left: 50%;
           transform: translateX(-50%);
           color: var(--text-faint);
@@ -296,9 +259,21 @@ export default function Hero() {
           50% { transform: translate(-50%, 6px); }
         }
 
-        @media (max-width: 940px) {
-          .hero__grid { grid-template-columns: 1fr; }
-          .hero { padding-top: 110px; }
+        @media (max-width: 860px) {
+          .hero { padding-top: 88px; padding-bottom: 44px; }
+          .hero__grid { grid-template-columns: 1fr; gap: 28px; }
+          .hero__copy, .hero__terminal { max-width: 720px; width: 100%; }
+          .hero__scroll { display: none; }
+        }
+        @media (max-width: 520px) {
+          .hero { padding-top: 82px; padding-bottom: 32px; }
+          .hero__grid { gap: 22px; }
+          .hero__title { font-size: clamp(30px, 9vw, 42px); }
+          .hero__sub { font-size: 15px; }
+          .hero__actions { gap: 8px; margin-bottom: 20px; }
+          .btn { padding: 11px 14px; font-size: 12px; }
+          .terminal__body { padding: 16px 14px; font-size: 11px; }
+          .terminal__row { font-size: 11px; }
         }
       `}</style>
     </section>

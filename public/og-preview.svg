@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Chetna Nagar — Full-Stack Developer and AI/ML Engineer</title>
+  <desc id="description">Portfolio preview for Chetna Nagar, Data Science student at IIT Madras.</desc>
+  <rect width="1200" height="630" fill="#101512"/>
+  <circle cx="1010" cy="105" r="270" fill="#1a2a20"/>
+  <circle cx="1010" cy="105" r="195" fill="#151c18"/>
+  <path d="M0 520h1200" stroke="#2a352e" stroke-width="2"/>
+  <rect x="88" y="94" width="72" height="5" rx="2.5" fill="#9cdbb8"/>
+  <text x="88" y="236" fill="#eef2ef" font-family="Inter, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-2">Chetna Nagar</text>
+  <text x="90" y="304" fill="#9cdbb8" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="600">Full-Stack Developer · AI/ML Engineer</text>
+  <text x="90" y="366" fill="#a9b5ad" font-family="Inter, Arial, sans-serif" font-size="24">Data Science student at IIT Madras</text>
+  <text x="90" y="570" fill="#7d8b82" font-family="Inter, Arial, sans-serif" font-size="20">Software engineering · Agentic AI · Data science</text>
+</svg>

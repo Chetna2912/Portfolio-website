@@ -1,78 +1,42 @@
+import {
+  Brain,
+  Boxes,
+  Code2,
+  Database,
+  LayoutGrid,
+  Server,
+  Sparkles,
+  Wrench,
+} from "lucide-react";
 import { skillGroups } from "../data";
+
+const skillIcons = [Code2, Brain, Sparkles, Server, LayoutGrid, Database, Boxes, Wrench];
 
 export default function Skills() {
   return (
-    <section id="skills" className="section skills">
+    <section id="skills" className="section skills" aria-labelledby="skills-title">
       <div className="container">
         <div className="eyebrow">skills</div>
-
-        <h2 className="section-title">
-          My skills, organized like a stack trace.
-        </h2>
-
+        <h2 className="section-title" id="skills-title">Technical skills.</h2>
         <p className="section-sub">
-          The technologies and practices I use to turn ideas into
-          working products — from data and models to APIs and user-facing
-          applications.
+          Tools and practices I use to build reliable, data-driven applications across the stack.
         </p>
 
         <div className="skills__grid">
-          {skillGroups.map((group) => {
-            const isConcepts = group.title === "Concepts & Practices";
-
+          {skillGroups.map((group, index) => {
+            const Icon = skillIcons[index];
             return (
-              <div
-                key={group.title}
-                className="skill-card"
-                style={
-                  isConcepts
-                    ? {
-                        gridColumn: "1 / -1",
-                        maxWidth: "900px",
-                        width: "100%",
-                        margin: "0 auto",
-                        textAlign: "center",
-                      }
-                    : {}
-                }
-              >
-                <div
-                  className="skill-card__head"
-                  style={
-                    isConcepts
-                      ? {
-                          justifyContent: "center",
-                        }
-                      : {}
-                  }
-                >
-                  <span
-                    className="skill-card__dot"
-                    style={{ background: group.color }}
-                  />
-
-                  <h3 className="skill-card__title">
-                    {group.title}
-                  </h3>
+              <article key={group.title} className="skill-card">
+                <div className="skill-card__head">
+                  <span className="skill-card__icon" aria-hidden="true">
+                    <Icon size={17} strokeWidth={1.8} />
+                  </span>
+                  <h3 className="skill-card__title">{group.title}</h3>
                 </div>
-
-                <div
-                  className="skill-card__tags"
-                  style={
-                    isConcepts
-                      ? {
-                          justifyContent: "center",
-                        }
-                      : {}
-                  }
-                >
-                  {group.items.map((item) => (
-                    <span key={item} className="skill-tag mono">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
+                <ul className="skill-card__tags">
+                  {group.items.map((item) => <li key={item} className="skill-tag">{item}</li>)}
+                </ul>
+              </article>
             );
           })}
         </div>
@@ -81,72 +45,74 @@ export default function Skills() {
       <style>{`
         .skills__grid {
           display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 20px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 14px;
         }
-
         .skill-card {
-          background: var(--bg-card);
+          min-width: 0;
+          padding: 18px;
           border: 1px solid var(--line);
-          border-radius: 12px;
-          padding: 26px;
-          transition: border-color 0.2s ease;
+          border-radius: 9px;
+          background: var(--bg-card);
+          transition: border-color 250ms ease, box-shadow 250ms ease;
         }
-
         .skill-card:hover {
-          border-color: #2c3644;
+          border-color: #F5C451;
+          box-shadow: 0 0 14px rgba(245, 196, 81, 0.12);
         }
-
+        .skill-card:hover .skill-card__icon,
+        .skill-card:hover .skill-card__title {
+          color: #fff;
+        }
         .skill-card__head {
           display: flex;
           align-items: center;
           gap: 10px;
-          margin-bottom: 18px;
+          margin-bottom: 12px;
         }
-
-        .skill-card__dot {
-          width: 9px;
-          height: 9px;
-          border-radius: 50%;
-          flex-shrink: 0;
+        .skill-card__icon {
+          display: inline-flex;
+          color: var(--teal);
+          transition: color 250ms ease;
         }
-
         .skill-card__title {
-          font-family: var(--font-display);
-          font-size: 17px;
+          font-size: 15px;
           font-weight: 600;
+          transition: color 250ms ease;
         }
-
         .skill-card__tags {
           display: flex;
           flex-wrap: wrap;
-          gap: 9px;
+          gap: 6px;
+          margin: 0;
+          padding: 0;
+          list-style: none;
         }
-
         .skill-tag {
-          font-size: 12.5px;
-          padding: 7px 12px;
-          border-radius: 6px;
-          background: var(--bg-raised);
+          padding: 5px 8px;
           border: 1px solid var(--line);
+          border-radius: 5px;
+          background: var(--bg-raised);
           color: var(--text-dim);
-          transition: color 0.15s ease, border-color 0.15s ease;
+          font-family: var(--font-mono);
+          font-size: 10.5px;
+          line-height: 1.4;
+          transition: border-color 250ms ease, color 250ms ease, box-shadow 250ms ease;
         }
-
         .skill-tag:hover {
-          color: var(--text);
-          border-color: var(--amber);
+          border-color: #F5C451;
+          color: #fff;
+          box-shadow: 0 0 10px rgba(245, 196, 81, 0.12);
         }
-
-        @media (max-width: 780px) {
-          .skills__grid {
-            grid-template-columns: 1fr;
-          }
-
-          .skill-card {
-            max-width: 100% !important;
-            grid-column: auto !important;
-          }
+        @media (max-width: 720px) {
+          .skills__grid { grid-template-columns: 1fr; gap: 10px; }
+          .skill-card { padding: 15px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .skill-card,
+          .skill-card__icon,
+          .skill-card__title,
+          .skill-tag { transition: none; }
         }
       `}</style>
     </section>

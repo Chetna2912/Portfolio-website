@@ -5,9 +5,9 @@ export default function Experience() {
     <section id="experience" className="section experience">
       <div className="container">
         <div className="eyebrow">experience</div>
-        <h2 className="section-title">Where I've worked, learned, and built.</h2>
+        <h2 className="section-title">Professional experience.</h2>
         <p className="section-sub">
-          A snapshot of the experiences where I've applied software engineering, data science, and AI beyond the classroom.
+          Building production features and contributing across the full software development lifecycle.
         </p>
 
         <div className="timeline">
@@ -18,12 +18,17 @@ export default function Experience() {
                 <span className="timeline__line" />
               </div>
               <div className="timeline__content">
-                <div className="timeline__period mono">{e.period}</div>
+                <div className="timeline__period">{e.period}</div>
                 <h3 className="timeline__role">{e.role}</h3>
-                <div className="timeline__org mono">{e.org}</div>
+                <div className="timeline__org">{e.org} · {e.location}</div>
                 <ul className="timeline__points">
                   {e.points.map((pt, i) => (
                     <li key={i}>{pt}</li>
+                  ))}
+                </ul>
+                <ul className="timeline__technologies" aria-label="Technologies used">
+                  {e.technologies.map((technology) => (
+                    <li key={technology}>{technology}</li>
                   ))}
                 </ul>
               </div>
@@ -64,7 +69,7 @@ export default function Experience() {
         }
         .timeline__item:last-child .timeline__line { display: none; }
         .timeline__content {
-          padding-bottom: 44px;
+          padding-bottom: 24px;
         }
         .timeline__period {
           font-size: 12.5px;
@@ -72,7 +77,6 @@ export default function Experience() {
           margin-bottom: 6px;
         }
         .timeline__role {
-          font-family: var(--font-display);
           font-size: 19px;
           font-weight: 600;
           margin-bottom: 4px;
@@ -101,6 +105,21 @@ export default function Experience() {
           left: 0;
           color: var(--violet);
           font-size: 12px;
+        }
+        .timeline__technologies {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 7px;
+          margin-top: 14px;
+          list-style: none;
+        }
+        .timeline__technologies li {
+          padding: 4px 8px;
+          border: 1px solid var(--line);
+          border-radius: 5px;
+          color: var(--teal);
+          font-family: var(--font-mono);
+          font-size: 11px;
         }
       `}</style>
     </section>

@@ -1,18 +1,22 @@
 import { useState } from "react";
-import { Mail, Phone, MapPin, Check } from "lucide-react";
+import { Mail, MapPin, Check } from "lucide-react";
 import { profile } from "../data";
 import { GithubIcon, LinkedinIcon, LeetcodeIcon } from "./BrandIcons";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
+  const [copyMessage, setCopyMessage] = useState("");
 
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // clipboard not available — no-op
+      setCopyMessage("Email copied to clipboard.");
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch (error) {
+      console.error("Could not copy email address:", error);
+      setCopied(false);
+      setCopyMessage(`Copy unavailable. Email: ${profile.email}`);
     }
   };
 
@@ -22,21 +26,17 @@ export default function Contact() {
         <div className="eyebrow">contact</div>
         <h2 className="section-title">Let's build something together.</h2>
         <p className="section-sub">
-          'm currently open to internship opportunities and collaborations. Feel free to reach out.
+          I&apos;m currently open to internship opportunities and collaborations. Feel free to reach out.
         </p>
 
         <div className="contact__grid">
           <div className="contact__card">
-            <button className="contact__row contact__row--btn" onClick={copyEmail}>
+            <button type="button" className="contact__row contact__row--btn" onClick={copyEmail}>
               <span className="contact__icon"><Mail size={17} /></span>
               <span className="contact__text">{profile.email}</span>
-              <span className="contact__copy mono">{copied ? <><Check size={13}/> copied</> : "copy"}</span>
+              <span className="contact__copy">{copied ? <><Check size={13}/> copied</> : "copy"}</span>
             </button>
-
-            {/* <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="contact__row">
-              <span className="contact__icon"><Phone size={17} /></span>
-              <span className="contact__text">{profile.phone}</span>
-            </a> */}
+            <span className="visually-hidden" role="status" aria-live="polite">{copyMessage}</span>
 
             <div className="contact__row contact__row--static">
               <span className="contact__icon"><MapPin size={17} /></span>

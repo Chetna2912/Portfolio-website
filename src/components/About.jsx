@@ -1,14 +1,14 @@
 import { GraduationCap } from "lucide-react";
-import { about, profile } from "../data";
+import { about, achievements, education } from "../data";
 
 export default function About() {
   return (
     <section id="about" className="section about">
       <div className="container">
         <div className="eyebrow">about</div>
-        <h2 className="section-title">Someone who likes building the whole thing.</h2>
+        <h2 className="section-title">Building useful systems from data, models, and code.</h2>
         <p className="section-sub">
-          A quick summary of who I am, what I study, and what I'm looking for next.
+          A B.S. Data Science student interested in full-stack engineering, machine learning, and reliable AI products.
         </p>
 
         <div className="about__grid">
@@ -24,20 +24,17 @@ export default function About() {
                 <GraduationCap size={20} />
               </div>
               <div>
-                <div className="about__edu-degree">{profile.education.degree}</div>
-                <div className="about__edu-institute mono">{profile.education.institute}</div>
-                <div className="about__edu-duration mono">{profile.education.duration}</div>
-                <div className="about__edu-detail">{profile.education.detail}</div>
+                <div className="about__edu-degree">{education[0].qualification} in {education[0].field}</div>
+                <div className="about__edu-institute">{education[0].institution}</div>
               </div>
             </div>
           </div>
 
           <div className="about__stats">
-            {about.highlights.map((h) => (
+            {achievements.map((h) => (
               <div key={h.label} className="stat-card">
-                <div className="stat-card__value mono">{h.value}</div>
+                <div className="stat-card__value">{h.value}</div>
                 <div className="stat-card__label">{h.label}</div>
-                <div className="stat-card__note mono">{h.note}</div>
               </div>
             ))}
           </div>
@@ -48,17 +45,17 @@ export default function About() {
         .about__grid {
           display: grid;
           grid-template-columns: 1.3fr 1fr;
-          gap: 64px;
+          gap: 36px;
           align-items: start;
         }
         .about__para {
           color: var(--text-dim);
           font-size: 16px;
-          margin-bottom: 18px;
+          margin-bottom: 14px;
           max-width: 560px;
         }
         .about__edu {
-          margin-top: 32px;
+          margin-top: 20px;
           display: flex;
           gap: 16px;
           padding: 22px;
@@ -79,7 +76,6 @@ export default function About() {
           flex-shrink: 0;
         }
         .about__edu-degree {
-          font-family: var(--font-display);
           font-weight: 600;
           font-size: 16px;
           margin-bottom: 4px;
@@ -89,26 +85,17 @@ export default function About() {
           font-size: 13px;
           margin-bottom: 2px;
         }
-        .about__edu-duration {
-          color: var(--text-faint);
-          font-size: 12px;
-          margin-bottom: 10px;
-        }
-        .about__edu-detail {
-          color: var(--text-dim);
-          font-size: 13.5px;
-          line-height: 1.6;
-        }
         .about__stats {
           display: grid;
           grid-template-columns: 1fr 1fr;
-          gap: 14px;
+          align-content: start;
+          gap: 12px;
         }
         .stat-card {
           background: var(--bg-card);
           border: 1px solid var(--line);
           border-radius: 10px;
-          padding: 22px 18px;
+          padding: 18px 16px;
           transition: border-color 0.2s ease, transform 0.2s ease;
         }
         .stat-card:hover {
@@ -116,7 +103,7 @@ export default function About() {
           transform: translateY(-3px);
         }
         .stat-card__value {
-          font-size: 24px;
+          font-size: 22px;
           font-weight: 700;
           color: var(--text);
           margin-bottom: 6px;
@@ -126,12 +113,8 @@ export default function About() {
           color: var(--text-dim);
           margin-bottom: 8px;
         }
-        .stat-card__note {
-          font-size: 11px;
-          color: var(--text-faint);
-        }
         @media (max-width: 860px) {
-          .about__grid { grid-template-columns: 1fr; gap: 40px; }
+          .about__grid { grid-template-columns: 1fr; gap: 24px; }
         }
       `}</style>
     </section>

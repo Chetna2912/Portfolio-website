@@ -6,6 +6,8 @@ const links = [
   { href: "#skills", label: "skills" },
   { href: "#projects", label: "projects" },
   { href: "#experience", label: "experience" },
+  { href: "#education", label: "education" },
+  { href: "#credentials", label: "credentials" },
   // { href: "#writing", label: "writing" },
   { href: "#contact", label: "contact" },
 ];
@@ -20,6 +22,14 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, []);
+
   return (
     <header className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
       <div className="container navbar__inner">
@@ -29,7 +39,7 @@ export default function Navbar() {
           <span className="navbar__bracket">/&gt;</span>
         </a>
 
-        <nav className="navbar__links">
+        <nav className="navbar__links" aria-label="Main navigation">
           {links.map((l, i) => (
             <a key={l.href} href={l.href} className="navbar__link">
               <span className="navbar__index mono">{String(i + 1).padStart(2, "0")}</span>
@@ -43,9 +53,11 @@ export default function Navbar() {
         </a>
 
         <button
+          type="button"
           className="navbar__toggle"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
+          aria-controls="navbar-mobile"
           onClick={() => setOpen((o) => !o)}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
@@ -53,7 +65,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="navbar__mobile">
+        <nav className="navbar__mobile" id="navbar-mobile" aria-label="Mobile navigation">
           {links.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="navbar__mobile-link">
               {l.label}
@@ -62,7 +74,7 @@ export default function Navbar() {
           <a href="#contact" onClick={() => setOpen(false)} className="navbar__mobile-cta">
             Let's talk
           </a>
-        </div>
+        </nav>
       )}
 
       <style>{`
@@ -100,7 +112,7 @@ export default function Navbar() {
         .navbar__dot { color: var(--amber); }
         .navbar__links {
           display: flex;
-          gap: 28px;
+          gap: clamp(14px, 1.8vw, 22px);
         }
         .navbar__link {
           font-size: 14px;
@@ -118,7 +130,7 @@ export default function Navbar() {
         }
         .navbar__cta {
           font-size: 13px;
-          font-family: var(--font-mono);
+          font-family: var(--font-body);
           border: 1px solid var(--line);
           padding: 8px 16px;
           border-radius: 6px;
@@ -162,7 +174,7 @@ export default function Navbar() {
             border: 1px solid var(--amber);
             color: var(--amber);
             border-radius: 6px;
-            font-family: var(--font-mono);
+            font-family: var(--font-body);
             font-size: 14px;
           }
         }
