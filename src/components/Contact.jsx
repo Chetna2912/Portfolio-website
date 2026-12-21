@@ -1,25 +1,8 @@
-import { useState } from "react";
-import { Mail, MapPin, Check } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { profile } from "../data";
 import { GithubIcon, LinkedinIcon, LeetcodeIcon } from "./BrandIcons";
 
 export default function Contact() {
-  const [copied, setCopied] = useState(false);
-  const [copyMessage, setCopyMessage] = useState("");
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-      setCopyMessage("Email copied to clipboard.");
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch (error) {
-      console.error("Could not copy email address:", error);
-      setCopied(false);
-      setCopyMessage(`Copy unavailable. Email: ${profile.email}`);
-    }
-  };
-
   return (
     <section id="contact" className="section contact">
       <div className="container">
@@ -31,12 +14,17 @@ export default function Contact() {
 
         <div className="contact__grid">
           <div className="contact__card">
-            <button type="button" className="contact__row contact__row--btn" onClick={copyEmail}>
+            <a
+              href={`mailto:${profile.email}`}
+              className="contact__row contact__row--btn"
+              aria-label={`Send an email to ${profile.email}`}
+            >
               <span className="contact__icon"><Mail size={17} /></span>
               <span className="contact__text">{profile.email}</span>
-              <span className="contact__copy">{copied ? <><Check size={13}/> copied</> : "copy"}</span>
-            </button>
-            <span className="visually-hidden" role="status" aria-live="polite">{copyMessage}</span>
+              <span className="contact__action">
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </span>
+            </a>
 
             <div className="contact__row contact__row--static">
               <span className="contact__icon"><MapPin size={17} /></span>
@@ -110,12 +98,12 @@ export default function Contact() {
           font-size: 14.5px;
           flex-grow: 1;
         }
-        .contact__copy {
+        .contact__action {
           font-size: 11.5px;
           color: var(--amber);
           display: flex;
           align-items: center;
-          gap: 4px;
+          justify-content: center;
         }
         .contact__socials {
           display: grid;
