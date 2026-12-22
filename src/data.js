@@ -530,14 +530,26 @@ export const certifications = [
   {
     name: "Generative AI for Beginners",
     platform: "Simplilearn",
-    url: "https://www.simplilearn.com/generative-ai-for-beginners-free-course-skillup",
-    linkLabel: "View course",
+    url: "https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiI0NzE1IiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvMTA5NTgyNTBfMTEzMDkzMDNfMTc5MzE4OTc3NzQ5NC5wbmciLCJ1c2VybmFtZSI6IkNoZXRuYSBOYWdhciJ9&utm_source=shared-certificate&utm_medium=lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Flms.simplilearn.com%2Fcourses%2F7721%2FGenerative-AI-for-Beginners%2Fcertificate%2Fdownload-skillup&%24web_only=true&_branch_match_id=1643983742835076952&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1k%2FVLwo0qnL0TqtwMk%2ByrytKTUstKsrMS49PKsovL04tsvXJzMtOTfHMAwCGgQ4TQQAAAA%3D%3D",
+    linkLabel: "View certificate",
   },
   {
     name: "Introduction to Artificial Intelligence",
     platform: "Simplilearn",
-    url: "https://www.simplilearn.com/learn-ai-basics-skillup",
-    linkLabel: "View course",
+    url: "https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiI5MzIiLCJjZXJ0aWZpY2F0ZV91cmwiOiJodHRwczpcL1wvY2VydGlmaWNhdGVzLnNpbXBsaWNkbi5uZXRcL3NoYXJlXC8xMDk1NzQ4MF8xMTMwOTMwM18xNzkzMTc5NzA5MTAwLnBuZyIsInVzZXJuYW1lIjoiQ2hldG5hIE5hZ2FyIn0%3D&utm_source=shared-certificate&utm_medium=lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Flms.simplilearn.com%2Fcourses%2F3667%2FIntroduction-to-Artificial-Intelligence%2Fcertificate%2Fdownload-skillup&%24web_only=true&_branch_match_id=1643983742835076952&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1k%2FVdw1JzCtJT89xMk%2ByrytKTUstKsrMS49PKsovL04tsvXJzMtOTfHMAwBA%2FcL6QQAAAA%3D%3D",
+    linkLabel: "View certificate",
+  },
+  {
+    name: "Software Engineer Intern",
+    platform: "HackerRank",
+    url: "https://www.hackerrank.com/certificates/012c0a93558e",
+    linkLabel: "View certificate",
+  },
+  {
+    name: "Python",
+    platform: "HackerRank",
+    url: "https://www.hackerrank.com/certificates/65090a8b51a3",
+    linkLabel: "View certificate",
   },
 ];
 
