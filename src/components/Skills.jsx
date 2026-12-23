@@ -57,12 +57,12 @@ export default function Skills() {
           transition: border-color 250ms ease, box-shadow 250ms ease;
         }
         .skill-card:hover {
-          border-color: #F5C451;
-          box-shadow: 0 0 14px rgba(245, 196, 81, 0.12);
+          border-color: var(--amber);
+          box-shadow: 0 0 14px rgba(242, 193, 78, 0.12);
         }
         .skill-card:hover .skill-card__icon,
         .skill-card:hover .skill-card__title {
-          color: #fff;
+          color: var(--text);
         }
         .skill-card__head {
           display: flex;
@@ -100,9 +100,9 @@ export default function Skills() {
           transition: border-color 250ms ease, color 250ms ease, box-shadow 250ms ease;
         }
         .skill-tag:hover {
-          border-color: #F5C451;
-          color: #fff;
-          box-shadow: 0 0 10px rgba(245, 196, 81, 0.12);
+          border-color: var(--amber);
+          color: var(--text);
+          box-shadow: 0 0 10px rgba(242, 193, 78, 0.12);
         }
         @media (max-width: 720px) {
           .skills__grid { grid-template-columns: 1fr; gap: 10px; }

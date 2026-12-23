@@ -214,7 +214,7 @@ export default function Projects() {
           border-color: var(--teal);
           color: var(--text);
         }
-        .project-filter.is-active { background: rgba(78, 201, 176, 0.08); }
+        .project-filter.is-active { background: var(--teal-muted); }
         .project-group + .project-group { margin-top: 32px; }
         .project-group__title {
           margin-bottom: 14px;
@@ -241,7 +241,7 @@ export default function Projects() {
         }
         .project-card:hover {
           transform: translateY(-2px);
-          border-color: rgba(78, 201, 176, 0.65);
+          border-color: var(--teal);
         }
         .project-card--compact { border-radius: 8px; }
         .project-preview {
@@ -273,7 +273,7 @@ export default function Projects() {
           bottom: 8px;
           padding: 4px 7px;
           border-radius: 4px;
-          background: rgba(13, 17, 23, 0.9);
+          background: var(--preview-overlay);
           color: var(--amber);
           font-size: 10px;
         }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 
 const links = [
   { href: "#about", label: "about" },
@@ -12,7 +12,7 @@ const links = [
   { href: "#contact", label: "contact" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ theme, onThemeToggle }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -54,6 +54,16 @@ export default function Navbar() {
 
         <button
           type="button"
+          className="navbar__theme-toggle"
+          onClick={onThemeToggle}
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+        >
+          {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
+
+        <button
+          type="button"
           className="navbar__toggle"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -89,7 +99,7 @@ export default function Navbar() {
           transition: background 0.25s ease, border-color 0.25s ease;
         }
         .navbar--scrolled {
-          background: rgba(13, 17, 23, 0.86);
+          background: var(--nav-bg);
           backdrop-filter: blur(10px);
           border-bottom: 1px solid var(--line);
         }
@@ -146,19 +156,35 @@ export default function Navbar() {
           border: none;
           color: var(--text);
         }
+        .navbar__theme-toggle {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 36px;
+          height: 36px;
+          border: 1px solid var(--line);
+          border-radius: 7px;
+          background: transparent;
+          color: var(--text-dim);
+          transition: color 0.15s ease, border-color 0.15s ease, background-color 0.25s ease;
+        }
+        .navbar__theme-toggle:hover {
+          color: var(--amber);
+          border-color: var(--amber);
+        }
         .navbar__mobile {
           display: none;
         }
         @media (max-width: 860px) {
           .navbar__links, .navbar__cta { display: none; }
           .navbar__toggle { display: block; }
-          .navbar--scrolled, .navbar { background: rgba(13, 17, 23, 0.96); border-bottom: 1px solid var(--line); }
+          .navbar--scrolled, .navbar { background: var(--nav-bg); border-bottom: 1px solid var(--line); }
           .navbar__mobile {
             display: flex;
             flex-direction: column;
             padding: 12px 24px 24px;
             gap: 4px;
-            background: rgba(13, 17, 23, 0.98);
+            background: var(--nav-bg);
             border-bottom: 1px solid var(--line);
           }
           .navbar__mobile-link {

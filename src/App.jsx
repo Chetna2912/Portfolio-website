@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -11,12 +12,21 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
 export default function App() {
+  const [theme, setTheme] = useState(
+    () => document.documentElement.dataset.theme || "dark",
+  );
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
+
   return (
     <>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <Navbar />
+      <Navbar theme={theme} onThemeToggle={() => setTheme((current) => current === "dark" ? "light" : "dark")} />
       <main id="main-content">
         <Hero />
         <About />

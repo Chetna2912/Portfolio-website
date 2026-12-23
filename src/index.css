@@ -14,6 +14,12 @@
   --text: #e6e8eb;
   --text-dim: #8b94a3;
   --text-faint: #545e6c;
+  --nav-bg: rgba(13, 17, 23, 0.94);
+  --section-tint: rgba(18, 24, 31, 0.42);
+  --dot-grid: rgba(230,232,235,0.045);
+  --teal-muted: rgba(78, 201, 176, 0.1);
+  --preview-overlay: rgba(13, 17, 23, 0.9);
+  color-scheme: dark;
 
   --amber: #f2c14e;      /* cursor / punctuation */
   --teal: #4ec9b0;       /* strings */
@@ -29,6 +35,28 @@
   --max-w: 1200px;
 }
 
+:root[data-theme="light"] {
+  --bg: #f7f8fa;
+  --bg-raised: #eef1f5;
+  --bg-card: #ffffff;
+  --line: #d8dee7;
+  --line-soft: #e6eaf0;
+  --text: #202733;
+  --text-dim: #566273;
+  --text-faint: #798596;
+  --amber: #805800;
+  --teal: #087c6c;
+  --violet: #914b86;
+  --blue: #1768a6;
+  --rose: #a94030;
+  --nav-bg: rgba(247, 248, 250, 0.94);
+  --section-tint: rgba(225, 231, 238, 0.48);
+  --dot-grid: rgba(32, 39, 51, 0.055);
+  --teal-muted: rgba(8, 124, 108, 0.09);
+  --preview-overlay: rgba(247, 248, 250, 0.92);
+  color-scheme: light;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -40,6 +68,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  transition: background-color 250ms ease, color 250ms ease;
 }
 
 /* subtle dot-grid ambience */
@@ -47,7 +76,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background-image: radial-gradient(circle, rgba(230,232,235,0.045) 1px, transparent 1px);
+  background-image: radial-gradient(circle, var(--dot-grid) 1px, transparent 1px);
   background-size: 28px 28px;
   pointer-events: none;
   z-index: 0;
@@ -61,6 +90,10 @@ a {
 button {
   font-family: inherit;
   cursor: pointer;
+}
+
+*, *::before, *::after {
+  transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
 }
 
 ::selection {
@@ -126,7 +159,7 @@ button {
 }
 
 .section--tint {
-  background: rgba(18, 24, 31, 0.42);
+  background: var(--section-tint);
   border-top: 1px solid var(--line-soft);
   border-bottom: 1px solid var(--line-soft);
 }
@@ -185,7 +218,7 @@ button {
   flex: 0 0 auto;
   place-items: center;
   border-radius: 7px;
-  background: rgba(78, 201, 176, 0.1);
+  background: var(--teal-muted);
   color: var(--teal);
 }
 
